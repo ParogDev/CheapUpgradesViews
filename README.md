@@ -4,9 +4,18 @@ Two buttons for [Cheap Upgrades](https://www.curseforge.com/wow/addons/cheap-upg
 
 Cheap Upgrades' Discipline and Holy tables value a point of Intellect at twice a point of healing and give spell power no value. While you level, that fills the list with Intellect and Spirit greens. This addon adds two sets of weights per priest spec and lets you switch between them in the Cheap Upgrades window.
 
-- Damage counts spell power. Healing-only bonuses count nothing.
-- Healing counts healing power, including the healing on "healing and damage" pieces. Those carry about three times more healing than damage, so they win here and lose in Damage.
-- In both, Intellect and Spirit weigh at most half a point of power. A piece with no spell power or healing rarely wins a slot.
+Caster gear in Forever carries one of these lines, and each view reads them differently:
+
+| Line on the item | Suffixes that roll it | Damage view counts | Healing view counts |
+|---|---|---|---|
+| "Increases damage and healing ... by up to 7" | of Magic, the Sorcerer, the Elder, the Channeler | 7 | 7 |
+| "Increases healing done by up to 18 and damage done by up to 6" | of Healing, the Physician, the Hierophant, the Prophet | 6 | 18 |
+| "Increases healing done ... by up to 68" | | 0 | 68 |
+| "Increases damage done by Shadow spells ... by up to 28" | of Shadow Wrath, of Holy Wrath | 28 for Shadow, 14 for Discipline and Holy | 0 |
+
+The healing-first line gives both. Its healing number is usually about three times its damage number, so those pieces lead the Healing view and trail in Damage.
+
+In both views Intellect and Spirit weigh at most half a point of power. A piece with no damage or healing bonus, such as "of the Owl", "of the Eagle" or "of the Whale", rarely wins a slot.
 
 This is an unofficial add-on to someone else's addon. It doesn't change Cheap Upgrades' files. It saves its weights as ordinary Cheap Upgrades profiles and picks one for you.
 
@@ -22,7 +31,7 @@ Chat commands do the same: `/cuv damage`, `/cuv healing`, `/cuv off`, and `/cuv`
 
 They show up in Settings > Cheap Upgrades > Stat weights as "View: Damage" and "View: Healing", and you can edit them there. Your edits stay until a new version of this addon ships changed tables.
 
-The numbers come from the wowsims/forever priest presets, the timesaver.gg priest stat pages and Cheap Upgrades' own Shadow simulation. All three publish level 60 figures. Nobody publishes levelling weights, so where the sources disagree I picked a value between them and kept Intellect and Spirit low on purpose. `Data.lua` lists each source figure and each choice.
+The numbers come from the wowsims/forever priest presets and the timesaver.gg priest stat pages. Both publish level 60 figures, and only the Shadow preset says it was measured. Nobody publishes levelling weights, so where the sources disagree I picked a value between them and kept Intellect and Spirit low on purpose. `Data.lua` lists each source figure and each choice.
 
 Known limits:
 
