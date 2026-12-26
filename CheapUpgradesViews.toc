@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: Cheap Upgrades Views
+## Notes: Adds Damage and Healing buttons to Cheap Upgrades for priests: one list built on spell power, one on healing, and gear with neither rarely shown. Unofficial add-on to Cheap Upgrades (/cuv).
+## Author: ParogDev
+## Version: @project-version@
+## OptionalDeps: CheapUpgrades
+## SavedVariables: CheapUpgradesViewsDB
+## X-Game: forever
+## X-Website: https://github.com/ParogDev/CheapUpgradesViews
+## X-License: MIT
+## IconTexture: Interface\Icons\Spell_Holy_PowerWordShield
+
+Data.lua
+Logic.lua
+Core.lua
