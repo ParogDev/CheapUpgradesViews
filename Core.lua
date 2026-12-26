@@ -181,10 +181,12 @@ end
 -- The two buttons, right of the "Weights:" line in Cheap Upgrades' window
 -- ---------------------------------------------------------------------------------------------------------
 local TIPS = {
-	damage = "Gear for damage: spell power counts, healing-only bonuses count nothing. "
-		.. "Intellect and Spirit count little, so a piece without spell power rarely wins.",
-	healing = 'Gear for healing: healing power counts in full, on "healing and damage" pieces too. '
-		.. "Intellect and Spirit count little, so a piece without healing rarely wins.",
+	damage = 'Ranks gear by its damage bonus: the full number on "damage and healing" gear, the smaller second '
+		.. 'number on "healing and damage" gear, and school damage your spec uses. '
+		.. "Intellect and Spirit count little, so a piece with no damage bonus rarely wins.",
+	healing = 'Ranks gear by its healing bonus: the full number on "damage and healing" gear, and the larger '
+		.. 'first number on "healing and damage" gear. '
+		.. "Intellect and Spirit count little, so a piece with no healing bonus rarely wins.",
 }
 
 local function findWeightsLine(root, depth)

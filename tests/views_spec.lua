@@ -46,6 +46,29 @@ describe("the weight tables", function()
 		end
 	end)
 
+	it("count each kind of line once, by the view's own bonus", function()
+		local function power(weights, stats)
+			local only = {}
+			for _, stat in ipairs({ "SPELL_POWER", "HEALING", "SHADOW_DAMAGE_DONE", "HOLY_DAMAGE_DONE" }) do
+				only[stat] = weights[stat]
+			end
+			return Logic.score(only, stats)
+		end
+		-- the stats Cheap Upgrades reads from each line (its Engine.ItemStats)
+		local both = { SPELL_POWER = 7, HEALING = 7 } -- "damage and healing by up to 7"
+		local healFirst = { SPELL_POWER = 6, HEALING = 18 } -- "healing by up to 18 and damage by up to 6"
+		local scepter = { HEALING = 68, SHADOW_DAMAGE_DONE = 28 } -- a healing line and a Shadow damage line
+		for spec, views in pairs(Data.classes.PRIEST) do
+			assert.same(7, power(views.damage, both), spec)
+			assert.same(7, power(views.healing, both), spec)
+			assert.same(6, power(views.damage, healFirst), spec)
+			assert.same(18, power(views.healing, healFirst), spec)
+			assert.same(68, power(views.healing, scepter), spec)
+		end
+		assert.same(28, power(Data.classes.PRIEST.SHADOW.damage, scepter))
+		assert.same(14, power(Data.classes.PRIEST.DISC.damage, scepter))
+	end)
+
 	it("reports a table that breaks a rule", function()
 		local bad = { PRIEST = { DISC = { damage = { SPELL_POWER = 1, HEALING = 0, INTELLECT = 2, SPIRIT = 0.3 } } } }
 		local problems = Logic.problems(bad)
