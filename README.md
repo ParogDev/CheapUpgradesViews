@@ -11,7 +11,8 @@ Caster gear in Forever carries one of these lines, and each view reads them diff
 | "Increases damage and healing ... by up to 7" | of Magic, the Sorcerer, the Elder, the Channeler | 7 | 7 |
 | "Increases healing done by up to 18 and damage done by up to 6" | of Healing, the Physician, the Hierophant, the Prophet | 6 | 18 |
 | "Increases healing done ... by up to 68" | | 0 | 68 |
-| "Increases damage done by Shadow spells ... by up to 28" | of Shadow Wrath, of Holy Wrath | 28 for Shadow, 14 for Discipline and Holy | 0 |
+| "Increases damage done by Shadow spells ... by up to 28" | of Shadow Wrath | 28 for Shadow, 14 for Discipline and Holy | 0 |
+| "Increases damage done by Holy spells ... by up to 28" | of Holy Wrath | 0 for Shadow, 14 for Discipline and Holy | 0 |
 
 The healing-first line gives both. Its healing number is usually about three times its damage number, so those pieces lead the Healing view and trail in Damage.
 
@@ -21,7 +22,7 @@ This is an unofficial add-on to someone else's addon. It doesn't change Cheap Up
 
 ## Use
 
-Open Cheap Upgrades. Two buttons sit right of the "Weights:" line, Damage and Healing. Click one and the list, the tooltips and the bag badges follow it for all three specs. Click the lit button again to go back to Cheap Upgrades' own weights.
+Open Cheap Upgrades. Two buttons sit right of the "Weights:" line, Damage and Healing. Click one and the list, the tooltips and the bag badges follow it for all three specs. Click the lit button again to go back to Cheap Upgrades' own weights. Going back leaves a profile of your own alone if a spec has one chosen.
 
 The spec buttons still do their job. They decide whose talents and hit cap count. The view decides the role.
 
