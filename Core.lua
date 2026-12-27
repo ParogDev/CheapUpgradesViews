@@ -9,7 +9,7 @@ CheapUpgradesViews = ns
 local Logic = ns.Logic
 local Data = ns.Data
 
-ns.VERSION = "0.1.0"
+ns.VERSION = "0.1.1"
 local LOGIN_DELAY = 2 -- seconds after login, so Cheap Upgrades has finished its own start
 
 local function print(line)
@@ -153,7 +153,8 @@ function ns.currentView()
 end
 
 -- view: "damage", "healing", or nil for Cheap Upgrades' own weights. Every spec of the class follows, so the
--- window, tooltips and bag badges all show the same role whichever spec button is pressed.
+-- window, tooltips and bag badges all show the same role whichever spec button is pressed. Going back (nil)
+-- only lets go of the specs that are on a view: a profile of your own on another spec stays chosen.
 function ns.setView(view)
 	local specs, _, why = ns.specs()
 	if not specs then
@@ -169,12 +170,26 @@ function ns.setView(view)
 		ns.sync()
 	end
 	local cu = _G.CheapUpgrades
+	local chosen = type(cu.chardb.profile) == "table" and cu.chardb.profile or {}
 	for specKey in pairs(specs) do
-		cu.Profiles:SetActive(specKey, view and Logic.PROFILE[view] or nil)
+		if view ~= nil then
+			cu.Profiles:SetActive(specKey, Logic.PROFILE[view])
+		elseif Logic.viewOfProfile(chosen[specKey]) then
+			cu.Profiles:SetActive(specKey, nil)
+		end
 	end
 	cu:Evaluate()
 	ns.updateButtons()
 	return true
+end
+
+-- setView for a click or /cuv: an error inside it is named in chat, not only kept in the selftest.
+local function switch(view)
+	if guard("setView", ns.setView, view) then
+		return true
+	end
+	print("could not switch the view: " .. selftest.lastError.error)
+	return false
 end
 
 -- ---------------------------------------------------------------------------------------------------------
@@ -188,6 +203,9 @@ local TIPS = {
 		.. 'first number on "healing and damage" gear. '
 		.. "Intellect and Spirit count little, so a piece with no healing bonus rarely wins.",
 }
+
+-- selftest.buttons while the window has never been opened: "not now", where "absent: ..." means a broken link
+local WAITING = "waiting for Cheap Upgrades' window to open"
 
 local function findWeightsLine(root, depth)
 	if type(root) ~= "table" or type(root.GetChildren) ~= "function" or depth < 0 then
@@ -214,7 +232,7 @@ local function makeButton(parent, view)
 	b.view = view
 	b:SetScript("OnClick", function()
 		-- pressing the view in use goes back to Cheap Upgrades' own weights
-		guard("setView", ns.setView, ns.currentView() ~= view and view or nil)
+		switch(ns.currentView() ~= view and view or nil)
 	end)
 	b:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -232,6 +250,11 @@ end
 function ns.attachButtons()
 	if ns.buttons then
 		return true
+	end
+	-- Cheap Upgrades builds its window on first use, and redraws (our hook) before that: nothing to look in yet
+	if not _G.CheapUpgradesFrame and not _G.CheapUpgradesAHFrame then
+		ns.buttonNote = WAITING
+		return false
 	end
 	local line = findWeightsLine(_G.CheapUpgradesFrame, 3) or findWeightsLine(_G.CheapUpgradesAHFrame, 3)
 	if not line then
@@ -284,7 +307,7 @@ function ns.hookWindow()
 		return false
 	end
 	hooksecurefunc(cu, "RefreshUI", ns.onRefresh)
-	ns.buttonNote = "waiting for Cheap Upgrades' window to open"
+	ns.buttonNote = WAITING
 	return true
 end
 
@@ -338,11 +361,11 @@ SLASH_CHEAPUPGRADESVIEWS1 = "/cuv"
 SlashCmdList.CHEAPUPGRADESVIEWS = function(msg)
 	local cmd = (type(msg) == "string" and msg or ""):match("^%s*(%S*)"):lower()
 	if cmd == "damage" or cmd == "healing" then
-		if guard("setView", ns.setView, cmd) and ns.currentView() == cmd then
+		if switch(cmd) and ns.currentView() == cmd then
 			print(Logic.LABEL[cmd] .. " view.")
 		end
 	elseif cmd == "off" then
-		if guard("setView", ns.setView, nil) then
+		if switch(nil) then
 			print("off: Cheap Upgrades' own weights.")
 		end
 	else

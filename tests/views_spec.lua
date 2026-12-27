@@ -140,6 +140,32 @@ describe("with Cheap Upgrades", function()
 		assert.is_nil(ns.currentView())
 	end)
 
+	it("going off leaves a profile of your own on another spec chosen", function()
+		load("PRIEST")
+		SlashCmdList.CHEAPUPGRADESVIEWS("healing")
+		cu.Profiles:SetActive("SHADOW", "My Shadow")
+		SlashCmdList.CHEAPUPGRADESVIEWS("off")
+		assert.same({ SHADOW = "My Shadow" }, cu.chardb.profile)
+		-- the lit button pressed again goes the same way
+		cu.Profiles:SetActive("DISC", "View: Damage")
+		mock.openWindow()
+		ns.buttons[1]._OnClick()
+		assert.same({ SHADOW = "My Shadow" }, cu.chardb.profile)
+	end)
+
+	it("names in chat what broke when a switch fails", function()
+		load("PRIEST")
+		cu.Evaluate = function()
+			error("Evaluate fell over")
+		end
+		mock.chat = {}
+		SlashCmdList.CHEAPUPGRADESVIEWS("healing")
+		assert.same(1, #mock.chat)
+		assert.truthy(mock.chat[1]:find("could not switch the view", 1, true))
+		assert.truthy(mock.chat[1]:find("Evaluate fell over", 1, true))
+		assert.same("setView", ns.selftest.lastError.where)
+	end)
+
 	it("keeps weights edited by hand until the data version moves on", function()
 		load("PRIEST")
 		local p = cu.Profiles:Get("PRIEST", "DISC", "View: Damage")
@@ -174,6 +200,16 @@ describe("with Cheap Upgrades", function()
 		cu.altMode = true
 		cu:RefreshUI()
 		assert.is_false(ns.buttons[1]._shown)
+	end)
+
+	it("waits, without calling the buttons absent, while the window was never opened", function()
+		load("PRIEST")
+		cu:RefreshUI() -- Cheap Upgrades redraws at login, before it has built its window
+		assert.is_nil(ns.buttons)
+		assert.truthy(ns.buttonNote:find("waiting", 1, true))
+		assert.is_nil(ns.buttonNote:find("absent", 1, true))
+		mock.openWindow()
+		assert.same(2, #ns.buttons)
 	end)
 
 	it("says so when the window has no Weights line", function()
